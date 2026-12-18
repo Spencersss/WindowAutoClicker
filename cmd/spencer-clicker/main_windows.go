@@ -8,6 +8,12 @@ func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
 
+	if !acquireSingleInstance() {
+		showExistingInstance()
+		return
+	}
+	defer releaseSingleInstance()
+
 	setProcessDPIAware()
 	app := newApplication()
 	if err := app.run(); err != nil {
